@@ -8,6 +8,8 @@ cask "fitsize" do
   homepage "https://github.com/stack1245/FitSize"
 
   # FitSize requires macOS 11 or later, below the Homebrew support floor.
+  depends_on :macos
+
   app "FitSize.app"
 
   zap trash: [
