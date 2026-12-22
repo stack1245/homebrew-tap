@@ -22,6 +22,7 @@ jobs:
           parent="$(brew --repository)/Library/Taps/stack1245"
           mkdir -p "$parent"
           ln -s "$GITHUB_WORKSPACE" "$parent/homebrew-tap"
+      - run: brew trust --cask stack1245/tap/fitsize
       - run: brew style Casks/fitsize.rb
       - run: brew audit --cask stack1245/tap/fitsize
         if: success() || failure()

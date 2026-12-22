@@ -7,7 +7,7 @@ cask "fitsize" do
   desc "Compress and convert local files to a target size"
   homepage "https://github.com/stack1245/FitSize"
 
-  depends_on macos: ">= :big_sur"
+  depends_on macos: :big_sur
 
   app "FitSize.app"
 
