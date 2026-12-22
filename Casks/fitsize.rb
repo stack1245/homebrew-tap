@@ -7,7 +7,8 @@ cask "fitsize" do
   desc "Compress and convert local files to a target size"
   homepage "https://github.com/stack1245/FitSize"
 
-  depends_on macos: :big_sur
+  # Match the minimum deployment target of the distributed app.
+  depends_on macos: ">= :big_sur" # rubocop:disable Homebrew/OSDependsOn
 
   app "FitSize.app"
 
