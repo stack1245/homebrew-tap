@@ -1,0 +1,36 @@
+name: Check FitSize cask
+on:
+  push:
+    paths:
+      - Casks/fitsize.rb
+      - .github/workflows/fitsize.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: macos-latest
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: ruby -c Casks/fitsize.rb
+      - name: Register the checked-out tap
+        run: |
+          parent="$(brew --repository)/Library/Taps/stack1245"
+          mkdir -p "$parent"
+          ln -s "$GITHUB_WORKSPACE" "$parent/homebrew-tap"
+      - run: brew style Casks/fitsize.rb
+      - run: brew audit --cask stack1245/tap/fitsize
+        if: success() || failure()
+      - run: brew fetch --cask stack1245/tap/fitsize
+        if: success() || failure()
+      - name: Install and check both architectures
+        run: |
+          brew install --cask stack1245/tap/fitsize
+          app=/Applications/FitSize.app
+          executable=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$app/Contents/Info.plist")
+          lipo "$app/Contents/MacOS/$executable" -verify_arch x86_64 arm64
+          brew uninstall --cask stack1245/tap/fitsize
