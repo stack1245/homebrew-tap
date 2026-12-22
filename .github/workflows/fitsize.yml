@@ -29,7 +29,7 @@ jobs:
           set -o pipefail
           brew style Casks/fitsize.rb 2>&1 | tee "$RUNNER_TEMP/style.log" || {
             grep -q 'Homebrew/OSDependsOn' "$RUNNER_TEMP/style.log" &&
-            grep -Eq '(^|[^0-9])1 offense ' "$RUNNER_TEMP/style.log" || exit 1
+            grep -Eq '1 file inspected, ([^ ]*m)?1 offense([^s]|$)' "$RUNNER_TEMP/style.log" || exit 1
             echo "::warning::Keeping the explicit macOS 11 minimum to match FitSize"
           }
       - run: brew audit --cask stack1245/tap/fitsize
