@@ -23,15 +23,7 @@ jobs:
           mkdir -p "$parent"
           ln -s "$GITHUB_WORKSPACE" "$parent/homebrew-tap"
       - run: brew trust --cask stack1245/tap/fitsize
-      # Keep the explicit Big Sur deployment target for direct downloads.
-      - name: Check style and report any minimum OS recommendation
-        run: |
-          set -o pipefail
-          brew style Casks/fitsize.rb 2>&1 | tee "$RUNNER_TEMP/style.log" || {
-            grep -q 'Homebrew/OSDependsOn' "$RUNNER_TEMP/style.log" &&
-            grep -Eq '1 file inspected, ([^ ]*m)?1 offense([^s]|$)' "$RUNNER_TEMP/style.log" || exit 1
-            echo "::warning::Keeping the explicit macOS 11 minimum to match FitSize"
-          }
+      - run: brew style Casks/fitsize.rb
       - run: brew audit --cask stack1245/tap/fitsize
         if: success() || failure()
       - run: brew fetch --cask stack1245/tap/fitsize
@@ -40,6 +32,8 @@ jobs:
         run: |
           brew install --cask stack1245/tap/fitsize
           app=/Applications/FitSize.app
+          minimum=$(/usr/libexec/PlistBuddy -c "Print :LSMinimumSystemVersion" "$app/Contents/Info.plist")
+          [[ "$minimum" == 11.0 || "$minimum" == 11.0.0 ]]
           executable=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$app/Contents/Info.plist")
           lipo "$app/Contents/MacOS/$executable" -verify_arch x86_64 arm64
           brew uninstall --cask stack1245/tap/fitsize

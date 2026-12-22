@@ -2,14 +2,12 @@ cask "fitsize" do
   version "0.1.0"
   sha256 "c74576c594938a4380d588afe9be8b84669552eb2704bac45e682de4f0cad86a"
 
-  url "https://github.com/stack1245/FitSize/releases/download/v#{version}/FitSize_#{version}_universal.dmg"
+  url "https://github.com/stack1245/FitSize/releases/download/v#{version}/FitSize-#{version}-macos-universal.dmg"
   name "FitSize"
   desc "Compress and convert local files to a target size"
   homepage "https://github.com/stack1245/FitSize"
 
-  # Match the minimum deployment target of the distributed app.
-  depends_on macos: ">= :big_sur"
-
+  # FitSize requires macOS 11 or later, below the Homebrew support floor.
   app "FitSize.app"
 
   zap trash: [
