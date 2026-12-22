@@ -1,8 +1,8 @@
 cask "fitsize" do
-  version "0.1.0"
-  sha256 "c74576c594938a4380d588afe9be8b84669552eb2704bac45e682de4f0cad86a"
+  version "1.0.0"
+  sha256 "b549ec3382aff52b2f7bf584abab4c4ba6ebbb250677670fa42f9de479cffcfb"
 
-  url "https://github.com/stack1245/FitSize/releases/download/v#{version}/FitSize-#{version}-macos-universal.dmg"
+  url "https://github.com/stack1245/FitSize/releases/download/v#{version}/FitSize-macos-universal.dmg"
   name "FitSize"
   desc "Compress and convert local files to a target size"
   homepage "https://github.com/stack1245/FitSize"
