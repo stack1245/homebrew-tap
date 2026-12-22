@@ -8,7 +8,7 @@ cask "fitsize" do
   homepage "https://github.com/stack1245/FitSize"
 
   # Match the minimum deployment target of the distributed app.
-  depends_on macos: ">= :big_sur" # rubocop:disable Homebrew/OSDependsOn
+  depends_on macos: ">= :big_sur"
 
   app "FitSize.app"
 

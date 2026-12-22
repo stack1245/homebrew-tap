@@ -23,7 +23,15 @@ jobs:
           mkdir -p "$parent"
           ln -s "$GITHUB_WORKSPACE" "$parent/homebrew-tap"
       - run: brew trust --cask stack1245/tap/fitsize
-      - run: brew style Casks/fitsize.rb
+      # Keep the explicit Big Sur deployment target for direct downloads.
+      - name: Check style and report any minimum OS recommendation
+        run: |
+          set -o pipefail
+          brew style Casks/fitsize.rb 2>&1 | tee "$RUNNER_TEMP/style.log" || {
+            grep -q 'Homebrew/OSDependsOn' "$RUNNER_TEMP/style.log" &&
+            grep -Eq '(^|[^0-9])1 offense ' "$RUNNER_TEMP/style.log" || exit 1
+            echo "::warning::Keeping the explicit macOS 11 minimum to match FitSize"
+          }
       - run: brew audit --cask stack1245/tap/fitsize
         if: success() || failure()
       - run: brew fetch --cask stack1245/tap/fitsize
